@@ -1,4 +1,13 @@
 package kh.edu.istad.b02m1restfulapi.dto;
 
-public record UserResponse() {
+import lombok.Builder;
+
+import java.util.UUID;
+
+@Builder
+public record UserResponse(
+        UUID id,
+        String fullName,
+        Boolean isActive
+) {
 }
