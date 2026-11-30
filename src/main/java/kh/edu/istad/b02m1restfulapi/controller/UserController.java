@@ -3,6 +3,7 @@ package kh.edu.istad.b02m1restfulapi.controller;
 
 import kh.edu.istad.b02m1restfulapi.dto.UserCreateRequest;
 import kh.edu.istad.b02m1restfulapi.dto.UserResponse;
+import kh.edu.istad.b02m1restfulapi.dto.UserUpDateRequest;
 import kh.edu.istad.b02m1restfulapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,15 @@ import java.util.UUID;
 public class UserController {
 
     private final UserService userService;
+
+    @PatchMapping("/{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpDateRequest userUpDateRequest
+            ){
+        return userService.updateById(id, userUpDateRequest);
+    }
+
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
