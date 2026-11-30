@@ -1,18 +1,18 @@
 package kh.edu.istad.restfulapi.mapper;
 
+import kh.edu.istad.restfulapi.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
 import kh.edu.istad.restfulapi.model.User;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
 
-@Component
-public class UserMapper {
+@Mapper(componentModel = "spring")
+public interface UserMapper {
 
-    public UserResponse mapUserToUserResponse(User user) {
-        return UserResponse.builder()
-                .id(user.getId())
-                .fullName(user.getFullName())
-                .isActive(user.getIsActive())
-                .build();
-    }
+    // Write mapping logic
+    // Source Type = User entity as parameter
+    // Target Type = UserResponse dto as return type
+    UserResponse mapUserToUserResponse(User user);
+
+    User mapUserCreateRequestToUser(UserCreateRequest userCreateRequest);
 
 }

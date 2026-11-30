@@ -32,10 +32,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
-        User user = new User();
-        user.setFullName(userCreateRequest.fullName());
-        user.setUsername(userCreateRequest.username());
-        user.setPassword(userCreateRequest.password());
+        User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
         User savedUser = userRepository.save(user);
