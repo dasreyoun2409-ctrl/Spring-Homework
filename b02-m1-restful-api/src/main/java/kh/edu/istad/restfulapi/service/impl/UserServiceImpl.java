@@ -2,6 +2,7 @@ package kh.edu.istad.restfulapi.service.impl;
 
 import kh.edu.istad.restfulapi.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
+import kh.edu.istad.restfulapi.dto.UserUpdateRequest;
 import kh.edu.istad.restfulapi.mapper.UserMapper;
 import kh.edu.istad.restfulapi.model.User;
 import kh.edu.istad.restfulapi.repository.UserRepository;
@@ -25,8 +26,31 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public void deleteById(UUID id) {
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
 
+        log.info("Before mapping: {}", user);
+        userMapper.mapUserUpdateRequestToUser(userUpdateRequest, user);
+        log.info("After mapping: {}", user);
+
+        userRepository.save(user);
+
+        return userMapper.mapUserToUserResponse(user);
+    }
+
+
+    @Override
+    public void deleteById(UUID id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+        userRepository.delete(user);
     }
 
 
