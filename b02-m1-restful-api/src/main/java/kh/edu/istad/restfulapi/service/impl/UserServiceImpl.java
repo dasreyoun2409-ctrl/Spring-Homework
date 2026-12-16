@@ -56,6 +56,23 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
+
+        // Validate username
+//        if (userRepository.existsByUsername(userCreateRequest.username())) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.CONFLICT,
+//                    "Username already exists"
+//            );
+//        }
+
+        userRepository.findByUsernameAndIsActiveTrue(userCreateRequest.username())
+                .ifPresent((user) -> {
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT,
+                            "Username already exists"
+                    );
+                });
+
         User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 

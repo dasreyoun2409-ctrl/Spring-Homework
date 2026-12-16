@@ -1,5 +1,6 @@
 package kh.edu.istad.restfulapi.controller;
 
+import jakarta.validation.Valid;
 import kh.edu.istad.restfulapi.dto.UserCreateRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
 import kh.edu.istad.restfulapi.dto.UserUpdateRequest;
@@ -38,7 +39,11 @@ public class UserController {
 
     @ResponseStatus(HttpStatus.CREATED) // customize response status code
     @PostMapping
-    public UserResponse create(@RequestBody UserCreateRequest userCreateRequest) {
+    public UserResponse create(
+            @Valid
+            @RequestBody
+            UserCreateRequest userCreateRequest
+    ) {
         return userService.create(userCreateRequest);
     }
 
