@@ -30,8 +30,8 @@ public class DataInitialization {
             user2.setIsActive(true);
 
             User user3 = new User();
-            user3.setFullName("Chan Chhaya");
-            user3.setUsername("chanchhaya");
+            user3.setFullName("Da Sreyoun");
+            user3.setUsername("Da Sreyoun");
             user3.setPassword("qwer");
             user3.setIsActive(false);
 
